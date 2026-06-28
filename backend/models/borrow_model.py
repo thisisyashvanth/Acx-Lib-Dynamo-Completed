@@ -56,6 +56,19 @@ def get_active_borrow_by_user(user_id: str) -> dict | None:
     return items[0] if items else None
 
 
+def get_borrow_by_user_and_book(user_id: str, book_id: str) -> dict | None:
+    resp = _table().query(
+        IndexName="user_id-index",
+        KeyConditionExpression=Key("user_id").eq(user_id),
+        FilterExpression=Attr("book_id").eq(book_id),
+    )
+    items = resp.get("Items", [])
+    # Return the most recent borrow record for this user+book
+    if not items:
+        return None
+    return sorted(items, key=lambda x: x.get("issue_date", ""), reverse=True)[0]
+
+
 def get_borrows_by_book(book_id: str) -> list:
     resp = _table().query(
         IndexName="book_id-index",

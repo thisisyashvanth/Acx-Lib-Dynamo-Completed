@@ -17,6 +17,7 @@ export class HrViewRequestHistoryComponent {
   filteredRequests: any[] = [];
 
   searchText: string = '';
+  filterDueDate: string = '';
 
   loading = false;
   successMessage = '';
@@ -49,10 +50,11 @@ export class HrViewRequestHistoryComponent {
           status: r.status,
           request_date: r.requested_at,
           return_date: r.reviewed_at,
+          due_date: r.due_date ?? null,
           remarks: r.remarks
         }));
 
-        this.filteredRequests = this.requests;
+        this.applyDueDateFilter();
         this.loading = false;
       },
       error: () => {
@@ -65,6 +67,25 @@ export class HrViewRequestHistoryComponent {
   onSearch() {
     this.page = 1; 
     this.loadRequests();
+  }
+
+  onDueDateFilter() {
+    this.applyDueDateFilter();
+  }
+
+  applyDueDateFilter() {
+    if (!this.filterDueDate) {
+      this.filteredRequests = this.requests;
+      return;
+    }
+    const selected = new Date(this.filterDueDate);
+    selected.setHours(0, 0, 0, 0);
+    this.filteredRequests = this.requests.filter(r => {
+      if (!r.due_date) return false;
+      const d = new Date(r.due_date);
+      d.setHours(0, 0, 0, 0);
+      return d.getTime() === selected.getTime();
+    });
   }
 
   downloadExcel() {

@@ -95,6 +95,7 @@ def get_all_requests_endpoint(
                 "requested_at": r["requested_at"],
                 "reviewed_at": r.get("reviewed_at"),
                 "remarks": r.get("remarks"),
+                "due_date": r.get("due_date"),
             }
             for r in paginated
         ],

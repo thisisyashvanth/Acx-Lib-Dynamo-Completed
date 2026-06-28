@@ -318,11 +318,27 @@ def get_all_requests(statuses=None, request_type=None, search=None):
         user = user_model.get_user_by_id(r["user_id"])
         book = book_model.get_book_by_id(r["book_id"])
 
+        due_date = None
+        borrow_id = r.get("borrow_id")
+        print(f"[DEBUG] request_id={r.get('id')} type={r.get('request_type')} borrow_id={borrow_id}")
+        if borrow_id:
+            borrow = borrow_model.get_borrow_by_id(borrow_id)
+            print(f"[DEBUG]   -> borrow by id: {borrow}")
+            if borrow:
+                due_date = borrow.get("due_date")
+        elif r.get("request_type") == RequestType.BORROW.value:
+            borrow = borrow_model.get_borrow_by_user_and_book(r["user_id"], r["book_id"])
+            print(f"[DEBUG]   -> borrow by user+book: {borrow}")
+            if borrow:
+                due_date = borrow.get("due_date")
+        print(f"[DEBUG]   -> final due_date={due_date}")
+
         enriched.append({
             **r,
             "employee_id": user.get("employee_id") if user else "",
             "employee_name": user.get("name") if user else "",
             "book_name": book.get("title") if book else "",
+            "due_date": due_date,
         })
 
     if statuses:

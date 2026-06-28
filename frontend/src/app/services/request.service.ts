@@ -15,6 +15,7 @@ export interface RequestItem {
   reviewed_at?: string;
   remarks?: string;
   is_restricted?: boolean;
+  due_date?: string | null;
 }
 
 export interface PaginatedRequests {

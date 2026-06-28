@@ -11,6 +11,15 @@
     <div class="employee-catalog__search">
         <input type="text" placeholder="Search by book, user or status..." [(ngModel)]="searchText"
             (input)="onSearch()" class="employee-catalog__search-input" />
+        <div class="employee-catalog__date-filter">
+            <label for="dueDateFilter">Filter by Due Date</label>
+            <div class="employee-catalog__date-filter-controls">
+                <input id="dueDateFilter" type="date" [(ngModel)]="filterDueDate"
+                    (change)="onDueDateFilter()" class="employee-catalog__search-input" />
+                <button *ngIf="filterDueDate" (click)="filterDueDate = ''; onDueDateFilter()"
+                    class="employee-catalog__clear-date" title="Clear date filter">✕</button>
+            </div>
+        </div>
     </div>
 
     <!-- Messages -->
@@ -44,12 +53,12 @@
         <table class="employee-catalog__table">
             <thead>
                 <tr>
-                    <th>Request ID</th>
                     <th>Book</th>
                     <th>Employee</th>
                     <th>Type</th>
                     <th>Requested On</th>
                     <th>Reviewed On</th>
+                    <th>Due Date</th>
                     <th>Status</th>
                     <th>Remarks</th>
                 </tr>
@@ -57,12 +66,12 @@
 
             <tbody>
                 <tr *ngFor="let req of filteredRequests">
-                    <td>{{ req.id }}</td>
                     <td>{{ req.book_title }}</td>
                     <td>{{ req.user_name }}</td>
                     <td>{{ req.request_type }}</td>
                     <td>{{ req.request_date | date:'mediumDate' }}</td>
                     <td>{{ req.return_date ? (req.return_date | date:'mediumDate') : 'N/A' }}</td>
+                    <td>{{ req.due_date ? (req.due_date | date:'mediumDate') : 'N/A' }}</td>
                     <td>
                         <span class="employee-catalog__status" [ngClass]="{
                             'employee-catalog__status--approved': req.status === 'APPROVED',

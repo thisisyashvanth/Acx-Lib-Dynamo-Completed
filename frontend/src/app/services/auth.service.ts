@@ -26,6 +26,14 @@ export class AuthService {
     return this.http.post(`${this.baseUrl}/hr-signup`, req);
   }
 
+  forgotPassword(req: any): Observable<any> {
+    return this.http.post(`${this.baseUrl}/forgot-password`, req);
+  }
+
+  resetPassword(req: any): Observable<any> {
+    return this.http.post(`${this.baseUrl}/reset-password`, req);
+  }
+
   getToken(): string | null {
     return localStorage.getItem('token');
   }
