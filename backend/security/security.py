@@ -3,6 +3,7 @@ import os
 from passlib.context import CryptContext
 from datetime import datetime, timezone, timedelta
 from jose import jwt
+import secrets
 
 
 load_dotenv()
@@ -41,3 +42,7 @@ def create_token(data: dict) -> str:
     })
 
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+
+
+def generate_reset_token() -> str:
+    return secrets.token_urlsafe(32)

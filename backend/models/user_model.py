@@ -85,3 +85,12 @@ def update_user(user_id: str, updates: dict) -> dict:
 
 def delete_user(user_id: str):
     _table().delete_item(Key={"id": user_id})
+
+
+def get_user_by_reset_token(token: str) -> dict | None:
+    resp = _table().scan(
+        FilterExpression="reset_token = :t",
+        ExpressionAttributeValues={":t": token},
+    )
+    items = resp.get("Items", [])
+    return items[0] if items else None

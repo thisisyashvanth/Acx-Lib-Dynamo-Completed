@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from schemas.auth_schema import UserSignupResp, UserSignupReq, UserLoginResp, UserLoginReq 
+from schemas.auth_schema import UserSignupResp, UserSignupReq, UserLoginResp, UserLoginReq, ForgotPasswordReq, ResetPasswordReq, MessageResp
 from services import auth_service
 
 
@@ -19,3 +19,13 @@ def hr_signup(hr: UserSignupReq):
 @router.post("/login", response_model=UserLoginResp)
 def login(user: UserLoginReq):
     return auth_service.login(user)
+
+
+@router.post("/forgot-password", response_model=MessageResp)
+def forgot_password(req: ForgotPasswordReq):
+    return auth_service.forgot_password(req)
+
+
+@router.post("/reset-password", response_model=MessageResp)
+def reset_password(req: ResetPasswordReq):
+    return auth_service.reset_password(req)

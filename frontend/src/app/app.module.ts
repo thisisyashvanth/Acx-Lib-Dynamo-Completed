@@ -26,6 +26,8 @@ import { HrViewUserHistoryComponent } from './components/hr/hr-view-user-history
 import { HrViewRequestHistoryComponent } from './components/hr/hr-view-request-history/hr-view-request-history.component';
 import { EmployeeHistoryComponent } from './components/employee/employee-history/employee-history.component';
 import { HrEditBookComponent } from './components/hr/hr-edit-book/hr-edit-book.component';
+import { ForgotPasswordComponent } from './components/common/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './components/common/reset-password/reset-password.component';
 
 @NgModule({
   declarations: [
@@ -49,7 +51,9 @@ import { HrEditBookComponent } from './components/hr/hr-edit-book/hr-edit-book.c
     HrViewUserHistoryComponent,
     HrViewRequestHistoryComponent,
     EmployeeHistoryComponent,
-    HrEditBookComponent
+    HrEditBookComponent,
+    ForgotPasswordComponent,
+    ResetPasswordComponent
   ],
   imports: [
     BrowserModule,

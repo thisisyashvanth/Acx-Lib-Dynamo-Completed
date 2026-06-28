@@ -19,6 +19,8 @@ import { HrViewUserHistoryComponent } from './components/hr/hr-view-user-history
 import { HrViewRequestHistoryComponent } from './components/hr/hr-view-request-history/hr-view-request-history.component';
 import { EmployeeHistoryComponent } from './components/employee/employee-history/employee-history.component';
 import { HrEditBookComponent } from './components/hr/hr-edit-book/hr-edit-book.component';
+import { ForgotPasswordComponent } from './components/common/forgot-password/forgot-password.component';
+import { ResetPasswordComponent } from './components/common/reset-password/reset-password.component';
 
 const routes: Routes = [
   { path: '', component: LandingpageComponent },
@@ -26,6 +28,8 @@ const routes: Routes = [
   { path: 'signup', component: SignupComponent },
   { path: 'hr-signup', component: HrsignupComponent },
   { path: 'unauthorized', component: UnauthorizedComponent },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'reset-password', component: ResetPasswordComponent },
 
   { path: 'employee-dashboard', component: EmployeeDashboardComponent },
   { path: 'get-all-books', component: EmployeeGetAllBooksComponent },
@@ -40,7 +44,7 @@ const routes: Routes = [
   { path: 'hr-get-all-users', component: HrGetAllUsersComponent, canActivate: [roleGuard] },
   { path: 'hr-user-view-history/:id', component: HrViewUserHistoryComponent, canActivate: [roleGuard] },
   { path: 'hr-user-request-history', component: HrViewRequestHistoryComponent, canActivate: [roleGuard] },
-  { path: 'hr-edit-book/:id', component: HrEditBookComponent, canActivate: [roleGuard] },
+  { path: 'hr-edit-book/:id', component: HrEditBookComponent, canActivate: [roleGuard] }
 ];
 
 @NgModule({
